@@ -19,6 +19,20 @@
             <button type="submit" class="btn btn-primary">Cari</button>
         </form>
 
+        <!-- Bagian Riwayat Pencarian -->
+        {% if search_history %}
+        <div class="d-flex justify-content-center align-items-center gap-2 mb-4 flex-wrap">
+            <small class="text-muted">Pencarian Terakhir:</small>
+            {% for history in search_history %}
+                <form method="POST" class="d-inline">
+                    {% csrf_token %}
+                    <input type="hidden" name="city" value="{{ history.city_name }}">
+                    <button type="submit" class="btn btn-outline-secondary btn-sm rounded-pill px-3">{{ history.city_name }}</button>
+                </form>
+            {% endfor %}
+        </div>
+        {% endif %}
+
         <!-- Card Hasil Cuaca -->
         <div class="card shadow-sm">
             <div class="card-body text-center">

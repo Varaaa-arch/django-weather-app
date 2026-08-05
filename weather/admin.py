@@ -1,2 +1,5 @@
+from django.contrib import admin  # type: ignore[import]  # noqa: I001
+from .models import SearchHistory  # type: ignore[import]  # noqa: I001
 
-# Register your models here.
+admin.site.register(SearchHistory)
+
