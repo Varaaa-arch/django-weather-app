@@ -1,4 +1,4 @@
 echo "BUILD START"
-python3.12 -m pip install -r requirements.txt
-python3.12 manage.py collectstatic --noinput --clear
+pip install --break-system-packages --target=packages -r requirements.txt
+PYTHONPATH=packages python manage.py collectstatic --noinput --clear
 echo "BUILD END"
