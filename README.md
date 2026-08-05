@@ -51,21 +51,22 @@ cd [Repo-Name]
 ```bash
 python3 -m venv venv
 source venv/bin/activate
+```
 
 ### 3. Dependency Installation
 ```bash
 pip install -r requirements.txt
-
+```
 ### 4. Environtment Configuration
 > Create a .env file in the root directory. Do not commit this file to version control.
 
 ```bash
 Create a .env file in the root directory. Do not commit this file to version control.
-
+```
 ### 5. Execution
 ```bash
 python manage.py runserver
-
+```
 Navigate to http://127.0.0.1:8000/ in your browser.
 
 ---
