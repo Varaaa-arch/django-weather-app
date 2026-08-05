@@ -9,14 +9,14 @@
 
 SkyCast is a snappy, real-time weather app built with Django that tells you exactly what the sky is up to — anywhere in the world. Type in a city, get the data, and go about your day. No fluff, no nonsense, just weather.
 
-> **Live Demo:** Coming soon
+> **Live Demo:** https://sl1nk.com/tpt3hmj
 
 ---
 
 ## See It in Action
 
 *Drop a screenshot or GIF here to show off the goods.*
-*Example: `![SkyCast Dashboard](docs/screenshot.png)`*
+*Example: `![SkyCast Dashboard](docs/dashboard.png)`*
 
 ---
 
