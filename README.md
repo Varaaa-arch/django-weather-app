@@ -46,7 +46,7 @@ To run this project locally on your machine, follow these configurations:
 ```bash
 git clone [https://github.com/](https://github.com/)[Username]/[Repo-Name].git
 cd [Repo-Name]
-
+```
 ### 2. Virtual Environment Initialization
 ```bash
 python3 -m venv venv
