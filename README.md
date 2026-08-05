@@ -3,7 +3,7 @@
 ![Python Version](https://img.shields.io/badge/Python-3.x-blue?logo=python&logoColor=white)
 ![Django Version](https://img.shields.io/badge/Django-Latest-092E20?logo=django&logoColor=white)
 ![Bootstrap](https://img.shields.io/badge/Bootstrap-5-563D7C?logo=bootstrap&logoColor=white)
-![BMKG API](https://img.shields.io/badge/BMKG-API_Resmi-008577?style=flat&logo=indonesia&logoColor=white)
+![OpenWeather](https://img.shields.io/badge/OpenWeather-008577?style=flat&logo=indonesia&logoColor=white)
 
 A lightweight and responsive web application engineered to deliver real-time meteorological data. Built on top of the Django framework, this project demonstrates seamless third-party API integration, robust error handling, and clean frontend implementation.
 

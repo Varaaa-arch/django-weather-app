@@ -5,56 +5,46 @@ from django.shortcuts import render  # type: ignore[import]  # noqa: I001
 def index(request):
     weather_data = None
     
-    # Default pakai adm4 Jakarta Pusat kalau belum search, atau bisa diubah sesuai keinginan
-    adm4_code = "31.71.03.1001" 
+    city = "Jakarta"
 
-    # Kalau user melakukan POST (klik tombol Cari)
     if request.method == "POST":
-        city_query = request.POST.get("city")
-        # (Opsional/Pengembangan nanti): Kalau lu mau bikin pencarian berdasarkan nama wilayah, 
-        # nanti bisa dicocokkan dengan API pencarian wilayah BMKG. 
-        # Untuk sementara kita biarkan atau handle error-nya dulu.
+        user_city = request.POST.get("city", "").strip()
+        if user_city:
+            city = user_city
+
+    # Ganti string di bawah ini dengan API Key OpenWeather lu yang asli
+    api_key = "9bc4e5d0ae7907eff9aed7255c73eaf3"
     
-    url = f"https://api.bmkg.go.id/publik/prakiraan-cuaca?adm4={adm4_code}"
+    # URL OpenWeather (satuan metric untuk Celsius)
+    url = f"https://api.openweathermap.org/data/2.5/weather?q={city},ID&units=metric&appid={api_key}&lang=id"
 
     try:
         response = requests.get(url, timeout=10)
+        
         if response.status_code == 200:
             raw_data = response.json()
             
-            lokasi = raw_data.get("lokasi", {})
-            data_list = raw_data.get("data", [])
-            
-            if data_list:
-                cuaca_group = data_list[0].get("cuaca", [])
-                if cuaca_group and cuaca_group[0]:
-                    cuaca_sekarang = cuaca_group[0][0]
-                    
-                    weather_data = {
-                        "provinsi": lokasi.get("provinsi"),
-                        "kotkab": lokasi.get("kotkab"),
-                        "kecamatan": lokasi.get("kecamatan"),
-                        "waktu_lokal": cuaca_sekarang.get("local_datetime"),
-                        "suhu": cuaca_sekarang.get("t"),
-                        "kelembapan": cuaca_sekarang.get("hu"),
-                        "deskripsi": cuaca_sekarang.get("weather_desc"),
-                        "deskripsi_en": cuaca_sekarang.get("weather_desc_en"),
-                        "kecepatan_angin": cuaca_sekarang.get("ws"),
-                        "arah_angin": cuaca_sekarang.get("wd"),
-                        "tutupan_awan": cuaca_sekarang.get("tcc"),
-                        "jarak_pandang": cuaca_sekarang.get("vs_text"),
-                    }
-            
-            if not weather_data:
-                weather_data = {"error": "Format data dari BMKG tidak sesuai."}
+            weather_data = {
+                "provinsi": "Indonesia",
+                "kotkab": raw_data.get("name"),
+                "kecamatan": raw_data.get("sys", {}).get("country"),
+                "suhu": raw_data.get("main", {}).get("temp"),
+                "kelembapan": raw_data.get("main", {}).get("humidity"),
+                "deskripsi": raw_data.get("weather", [{}])[0].get("description", "").capitalize(),
+                "kecepatan_angin": raw_data.get("wind", {}).get("speed"),
+                "arah_angin": raw_data.get("wind", {}).get("deg"),
+                "tutupan_awan": raw_data.get("clouds", {}).get("all"),
+                "jarak_pandang": raw_data.get("visibility", 0) / 1000,  # Konversi meter ke kilometer
+            }
         else:
-            weather_data = {"error": "Gagal terhubung ke server BMKG."}
+            weather_data = {"error": "Kota tidak ditemukan atau API Key belum valid."}
             
     except requests.RequestException:
         weather_data = {"error": "Terjadi kesalahan jaringan."}
 
     context = {
-        "weather": weather_data
+        "weather": weather_data,
+        "current_city": city
     }
 
     return render(request, 'weather/weather.html', context)
