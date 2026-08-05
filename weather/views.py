@@ -11,6 +11,7 @@ def translate_weather(desc):
     # Kamus terjemahan manual untuk deskripsi wttr.in
     translations = {
         "patchy rain nearby": "Hujan lokal di sekitar",
+        "Smoky haze": "kabut asap",
         "moderate rain": "Hujan sedang",
         "heavy rain": "Hujan lebat",
         "light rain": "Hujan ringan",
