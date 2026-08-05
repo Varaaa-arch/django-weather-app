@@ -1,3 +1,5 @@
+import os
+
 """
 Django settings for weather_app project.
 
@@ -25,7 +27,11 @@ SECRET_KEY = 'django-insecure-=m6^bgl6d@e2(ts86c^*&+nk$timv$mlshhb@0fqg2d4829h#k
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS: list[str] = []
+ALLOWED_HOSTS: list[str] = ['.vercel.app', 'localhost', '127.0.0.1']
+
+STATIC_URL = '/static/'
+STATICFILES_DIRS = [os.path.join(BASE_DIR, 'static')] # Jika ada folder static lokal
+STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles_build', 'static')
 
 
 # Application definition
