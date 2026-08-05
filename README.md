@@ -3,21 +3,21 @@
 ![Python Version](https://img.shields.io/badge/Python-3.x-blue?logo=python&logoColor=white)
 ![Django Version](https://img.shields.io/badge/Django-Latest-092E20?logo=django&logoColor=white)
 ![Bootstrap](https://img.shields.io/badge/Bootstrap-5-563D7C?logo=bootstrap&logoColor=white)
-![API](https://img.shields.io/badge/OpenWeatherMap-API-orange)
+![BMKG API](https://img.shields.io/badge/BMKG-API_Resmi-008577?style=flat&logo=indonesia&logoColor=white)
 
 A lightweight and responsive web application engineered to deliver real-time meteorological data. Built on top of the Django framework, this project demonstrates seamless third-party API integration, robust error handling, and clean frontend implementation.
 
-> **View Live Demo:** [Link to your deployed app, e.g., Heroku/Render/Vercel]
-
+> **View Live Demo:** Soon 
+> 
 ---
 
-## 📸 Application Interface
+## Application Interface
 
 *[Replace this text with a screenshot or a GIF of your application in action. Example: `![Dashboard View](docs/screenshot.png)`]*
 
 ---
 
-## 🎯 Technical Highlights
+## Technical Highlights
 
 This project was built with a focus on maintainability and best practices:
 * **Separation of Concerns:** Clean MVC (Model-View-Template in Django) architecture.
@@ -27,7 +27,7 @@ This project was built with a focus on maintainability and best practices:
 
 ---
 
-## ⚙️ Technology Stack
+## Technology Stack
 
 | Component | Technology | Description |
 | :--- | :--- | :--- |
@@ -38,7 +38,7 @@ This project was built with a focus on maintainability and best practices:
 
 ---
 
-## 💻 Local Development Setup
+## Local Development Setup
 
 To run this project locally on your machine, follow these configurations:
 
@@ -57,13 +57,7 @@ source venv/bin/activate
 ```bash
 pip install -r requirements.txt
 ```
-### 4. Environtment Configuration
-> Create a .env file in the root directory. Do not commit this file to version control.
-
-```bash
-Create a .env file in the root directory. Do not commit this file to version control.
-```
-### 5. Execution
+### 4. Execution
 ```bash
 python manage.py runserver
 ```
