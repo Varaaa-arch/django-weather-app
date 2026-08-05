@@ -15,8 +15,7 @@ SkyCast is a snappy, real-time weather app built with Django that tells you exac
 
 ## See It in Action
 
-*Drop a screenshot or GIF here to show off the goods.*
-*Example: `![SkyCast Dashboard](docs/dashboard.png)`*
+![SkyCast Dashboard](docs/dashboard.png)
 
 ---
 
