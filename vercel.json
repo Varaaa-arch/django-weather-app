@@ -4,10 +4,10 @@
     {
       "src": "weather_app/wsgi.py",
       "use": "@vercel/python",
-      "config": { "maxLambdaSize": "15mb", "runtime": "python3.9" }
+      "config": { "maxLambdaSize": "15mb", "runtime": "python3.12" }
     },
     {
-      "src": "build_files.sh",
+      "src": "build_file.sh",
       "use": "@vercel/static-build",
       "config": { "distDir": "staticfiles_build" }
     }
